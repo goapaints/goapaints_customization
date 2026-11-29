@@ -17,7 +17,8 @@ frappe.ui.form.on('Work Order', {
                             fieldname: 'production_item',
                             fieldtype: 'Link',
                             options:'Item',
-                            // default:frm.doc.production_item,
+                            reqd: 1,
+                            default: frm.doc.production_item,
                             get_query: function () {
                                 return {
                                     filters: {
@@ -32,7 +33,7 @@ frappe.ui.form.on('Work Order', {
                             fieldname: 'batch',
                             // fieldtype: 'Link',
                             fieldtype: 'Data',
-                            options: "Batch",
+                            reqd: 1,
                             // get_query: function (row) {
                             //     return {
                             //         filters: {
@@ -98,16 +99,16 @@ frappe.ui.form.on('Work Order', {
         var total_qty = 0;
         var total_volume = 0;
         frm.doc.required_items.forEach(function(element){
-            element.qty_per_sub_batches = element.required_qty/frm.doc.sub_batches;
-            element.qty_by_volume = element.required_qty/element.specific_gravity
+            element.qty_per_sub_batches = frm.doc.sub_batches ? element.required_qty/frm.doc.sub_batches : 0;
+            element.qty_by_volume = element.specific_gravity ? element.required_qty/element.specific_gravity : 0;
             total_qty += element.required_qty
             total_volume += element.qty_by_volume
             
         });
-        console.log(total_volume)
         frm.set_value("total_qty",total_qty)
         frm.set_value("total_volume",total_volume)
-        frm.refresh_field("total_qty","total_volume")
+        frm.refresh_field("total_qty");
+        frm.refresh_field("total_volume");
 
         frm.doc.required_items.forEach(function(item) {
             calculateCustomValues(frm, item.doctype, item.name);
@@ -124,7 +125,7 @@ frappe.ui.form.on('Work Order Item', {
         var row =locals[cdt][cdn];
         if(row.specific_gravity){
             row.qty_by_volume = row.required_qty/row.specific_gravity;
-            frm.refresh_field("items");
+            frm.refresh_field("required_items");
         }
     },
     specific_gravity:function(frm,cdt,cdn){
@@ -144,13 +145,11 @@ frappe.ui.form.on('Work Order Item', {
 function calculateCustomValues(frm, cdt, cdn) {
     
     var child = locals[cdt][cdn];
-    
+    if (!child.bundle_size) return;  // avoid Infinity/NaN when bundle size is blank
     var bags = Math.floor(child.required_qty / child.bundle_size);
     var loose = child.required_qty - (child.bundle_size * bags);
     frappe.model.set_value(cdt, cdn, 'bags', bags);
     frappe.model.set_value(cdt, cdn, 'loose', loose);
-    frm.refresh_field('custom_bags');
-    frm.refresh_field('custom_loose');
     
     
 }

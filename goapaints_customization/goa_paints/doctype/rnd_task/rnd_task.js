@@ -33,7 +33,7 @@ frappe.ui.form.on('RND Task', {
 	    frm.doc.bom_items.forEach((d) =>{
 	        d.volume_solid_qty = (d.qty_by_volume*d.volume_solid_percent)/100;
 	    });
-        	    // var totalpercentage=0;
+        	    var totalpercentage=0;
         	    var total_volume = 0;
         	    var total_kg = 0;
         	    var total_weight = 0;
@@ -47,10 +47,10 @@ frappe.ui.form.on('RND Task', {
                 });
                     frm.set_value('total_volume',total_volume);
                     // frm.set_value('total_percentage',totalpercentage);
-                    frm.set_value('density',total_kg/total_volume);
+                    frm.set_value('density', total_volume ? total_kg/total_volume : 0);
                     frm.set_value('total_weight',total_weight);
                     frm.set_value('total_volume_solid_qty',total_volume_solid_qty);
-                    frm.set_value('volume_solid_percent',(frm.doc.total_volume_solid_qty/frm.doc.total_volume));
+                    frm.set_value('volume_solid_percent', frm.doc.total_volume ? frm.doc.total_volume_solid_qty/frm.doc.total_volume : 0);
                     // frm.refresh_field('total_percentage');
                     frm.refresh_field('total_volume');
                     frm.refresh_field('density');
@@ -58,7 +58,7 @@ frappe.ui.form.on('RND Task', {
                     frm.refresh_field('total_volume_solid_qty');
                     frm.refresh_field('volume_solid_percent');
                     
-                     if( total_weight != 100){
+                     if (Math.abs(total_weight - 100) > 0.001) {
                         frappe.throw("Total Qty should be 100% ");
                     }
                     // else{
@@ -77,7 +77,7 @@ frappe.ui.form.on('Table Of BOM Item', {
 	cal_qty:function(frm,cdt,cdn){
 	    var row =locals[cdt][cdn];
 	        // row.qty = (row.percentage*(1+(frm.doc.process_loss/100)));
-	        row.qty_by_volume = row.qty/row.specific_gravity;
+	        row.qty_by_volume = row.specific_gravity ? row.qty/row.specific_gravity : 0;
 	        row.volume_solid_qty = (row.qty_by_volume*row.volume_solid_percent)/100;
 	        frm.refresh_field("bom_items");
 	},

@@ -41,9 +41,13 @@ frappe.ui.form.on('Stock Entry', {
 	    
 	},
 	refresh(frm) {
-        frm.remove_custom_button('Quality Inspection(s)', 'Create');
-        console.log(frm.doc)
-        if (frm.doc.docstatus === 0){
+        // Custom QI only for Manufacture entries from a Work Order (it copies the WO specifications).
+        // All other entries keep ERPNext's standard "Quality Inspection(s)" button.
+        const use_custom_qi = frm.doc.work_order && frm.doc.purpose === "Manufacture";
+        if (use_custom_qi) {
+            frm.remove_custom_button('Quality Inspection(s)', 'Create');
+        }
+        if (frm.doc.docstatus === 0 && use_custom_qi){
             if (frm.doc.inspection_required === 1 && !frm.doc.quality_inspection_custom) {
                 frm.add_custom_button(__("Quality Inspection Custom"), ()=> {
                     frm.trigger("make_quality_inspection_custom");
@@ -67,7 +71,7 @@ frappe.ui.form.on('Stock Entry', {
                     if(res.message){
                         frm.set_value("quality_inspection_custom",res.message)
                         frm.refresh_field("quality_inspection_custom")
-                        frappe.msgprint("qulaity inspection template is created!")
+                        frappe.msgprint("Quality Inspection created!")
                         frm.save()
                     }
                     

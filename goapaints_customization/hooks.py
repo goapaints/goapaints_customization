@@ -111,9 +111,6 @@ doctype_js = {
 # Hook on document methods and events
 
 doc_events = {
-	"Production Plan":{
-		"validate": "goapaints_customization.goa_paints.custom_doctype.production_plan.production_plan.before_insert"
-	},
 	"BOM":{
 		"on_submit": "goapaints_customization.goa_paints.custom_doctype.BOM.bom.on_submit",
 		"validate": "goapaints_customization.goa_paints.custom_doctype.BOM.bom.validate"
@@ -124,22 +121,14 @@ doc_events = {
 	"Stock Entry":{
 		"validate":"goapaints_customization.goa_paints.custom_doctype.stock_entry.stock_entry.validate"
 	},
-	"Quality Inspection":{
-		"on_submit":"goapaints_customization.goa_paints.custom_doctype.Quality_Inspection.quality_inspection.validate"
-	},
-	"Quality Inspection":{
-		"on_submit":"goapaints_customization.goa_paints.custom_doctype.Quality_Inspection.quality_inspection.validate"
-	},
 	"Quotation":{
-		"on_trash":"goapaints_customization.goa_paints.custom_doctype.Quotation.quotation.on_trash",
-        "validate":"goapaints_customization.goa_paints.custom_doctype.Quotation.quotation.validate"
+		"on_trash":"goapaints_customization.goa_paints.custom_doctype.Quotation.quotation.on_trash"
 	},
 	"Item":{
 		"validate":"goapaints_customization.goa_paints.custom_doctype.Item.item.validate"
 	},
     "Salary Slip":{
-		"validate":"goapaints_customization.goa_paints.custom_doctype.salary_slip.salary_slip.validate",
-        "after_insert":"goapaints_customization.goa_paints.custom_doctype.salary_slip.salary_slip.after_insert"
+		"validate":"goapaints_customization.goa_paints.custom_doctype.salary_slip.salary_slip.validate"
 	}
 }
 
@@ -159,13 +148,7 @@ fixtures = ["Workflow State","Workflow Action Master",
     ]},
 	{"dt": "Letter Head", "filters": [
         [
-            "name", "in", ["Work Order Letter Head"]
-        ],
-        [
-            "name", "in", ["RP Work Order Letter Head"]
-        ],
-		[
-            "name", "in", ["Goa Paints Logo"]
+            "name", "in", ["Work Order Letter Head", "RP Work Order Letter Head", "Goa Paints Logo"]
         ]
     ]},
 	{"dt": "Stock Entry Type", "filters": [

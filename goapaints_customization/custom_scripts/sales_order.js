@@ -16,7 +16,7 @@ frappe.ui.form.on('Sales Order Item', {
                 console.log(doc)
                 console.log(doc.customer_code)
                 row.customer_ref_code =  doc.customer_code;
-                frappe.model_set_value(cdt,cdn,'customer_ref_code',doc.customer_code);
+                frappe.model.set_value(cdt,cdn,'customer_ref_code',doc.customer_code);
             });
 	}
 })

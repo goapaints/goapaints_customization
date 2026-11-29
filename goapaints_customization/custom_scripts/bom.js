@@ -56,10 +56,10 @@ frappe.ui.form.on('BOM', {
                     });
                     frm.set_value('total_volume',total_volume);
                     // frm.set_value('total_percentage',totalpercentage);
-                    frm.set_value('density',total_qty/total_volume);
+                    frm.set_value('density', total_volume ? total_qty/total_volume : 0);
                     frm.set_value('total_weight',total_qty);
                     frm.set_value('total_volume_solid_qty',total_volume_solid_qty);
-                    frm.set_value('volume_solid_percent',(frm.doc.total_volume_solid_qty/frm.doc.total_volume));
+                    frm.set_value('volume_solid_percent', frm.doc.total_volume ? frm.doc.total_volume_solid_qty/frm.doc.total_volume : 0);
 					frm.set_value('total_qty',total_qty);
                     // frm.refresh_field('total_percentage');
                     frm.refresh_field('total_volume');
@@ -79,7 +79,7 @@ frappe.ui.form.on('BOM', {
                 //     frm.refresh_field('total_percentage');
                 // }
 				if(frm.doc.is_process_bom === 1){
-					if( total_qty != 100){
+					if (Math.abs(total_qty - 100) > 0.001) {
 					   frappe.throw("Total Qty should be 100.00");
 					   
 				   }

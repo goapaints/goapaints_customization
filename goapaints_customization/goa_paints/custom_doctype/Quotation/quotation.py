@@ -2,9 +2,6 @@ import frappe
 import json
 
 
-def validate(self,method):
-    if self.opportunity:
-        frappe.db.set_value("Opportunity",self.opportunity,'status','Quotation')
 def on_trash(self,method):
     frappe.db.set_value('Paint Estimation Scheme',{'quotation':self.name},'quotation','')
 
@@ -25,8 +22,8 @@ def make_blanket_order(self):
 			"qty": item["qty"],
             "rate":item["rate"]
 		})
-    bl_order.tc_name = self["tc_name"]
-    bl_order.terms = self["terms"]    
+    bl_order.tc_name = self.get("tc_name")
+    bl_order.terms = self.get("terms")    
 
     bl_order.insert()
     bl_order_doc = bl_order.save()

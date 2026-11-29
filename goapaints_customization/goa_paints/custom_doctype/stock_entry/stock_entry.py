@@ -65,8 +65,10 @@ def make_quality_inspection_custom(doc):
 
     qi = frappe.new_doc('Quality Inspection')
     qi.report_date = today()
-    qi.status = "Accepted"
-    qi.inspection_type = "Incoming"
+    # ERPNext v16 defaults: status is set from the readings on save;
+    # inspection type follows ERPNext's Stock Entry rule (Manufacture -> Incoming)
+    qi.inspection_type = "Incoming" if self.purpose in ("Manufacture", "Material Receipt", "Repack", "Receive from Customer") else "Outgoing"
+    qi.company = self.company
     qi.reference_type = "Stock Entry"
     qi.reference_name = self.name
     qi.item_code = item[0].item_code
