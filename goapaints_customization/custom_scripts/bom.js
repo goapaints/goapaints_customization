@@ -39,6 +39,9 @@ frappe.ui.form.on('BOM', {
 	},
 	validate(frm){
 	    frm.doc.items.forEach((d) =>{
+	        if(frm.doc.is_process_bom === 1){
+	            d.qty_by_volume = d.specific_gravity ? d.qty/d.specific_gravity : 0;
+	        }
 	        d.volume_solid_qty = (d.qty_by_volume*d.volume_solid_percent)/100;
 	    });
         	    // var totalpercentage=0;

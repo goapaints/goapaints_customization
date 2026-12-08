@@ -31,6 +31,7 @@ frappe.ui.form.on('RND Task', {
 	},
 	validate(frm){
 	    frm.doc.bom_items.forEach((d) =>{
+	        d.qty_by_volume = d.specific_gravity ? d.qty/d.specific_gravity : 0;
 	        d.volume_solid_qty = (d.qty_by_volume*d.volume_solid_percent)/100;
 	    });
         	    var totalpercentage=0;
@@ -87,6 +88,9 @@ frappe.ui.form.on('Table Of BOM Item', {
 	},
 	specific_gravity:function(frm,cdt,cdn){
 	    var row =locals[cdt][cdn];
+	    cur_frm.script_manager.trigger("cal_qty",cdt,cdn)
+	},
+	qty:function(frm,cdt,cdn){
 	    cur_frm.script_manager.trigger("cal_qty",cdt,cdn)
 	}
 })

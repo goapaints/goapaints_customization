@@ -14,5 +14,8 @@ frappe.ui.form.on('Item', {
 	base_qty(frm){
 	    frm.set_value('hardener_qty',frm.doc.bundle_size-frm.doc.base_qty);
 	    frm.refresh_field('hardener_qty');
+	},
+	bundle_size(frm){
+	    frm.trigger('base_qty');
 	}
 })

@@ -109,6 +109,9 @@ frappe.ui.form.on('Stock Entry', {
                 frm.refresh_field("process_loss");
                 frm.set_value("process_loss_perc",frm.doc.process_loss/frm.doc.total_input_qty);
                 frm.refresh_field("process_loss_perc");
+                if(frm.doc.is_process_bom === 1 && frm.doc.specific_gravity){
+                    frm.set_value('output_litre', total_output_qty/frm.doc.specific_gravity);
+                }
         if(frm.doc.is_process_bom){
 	    frm.set_value("inspection_required",1)
 	    frm.refresh_field("inspection_required")
